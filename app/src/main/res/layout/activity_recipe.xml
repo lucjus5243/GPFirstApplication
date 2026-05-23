@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="30dp">
+
+    <TextView
+        android:id="@+id/txtTitle2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bruschetta Recipe"
+        android:textSize="38sp"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:id="@+id/txtIngredients"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ingredients"
+        android:textSize="30sp" />
+
+    <TextView
+        android:id="@+id/txtItems"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="4 plum tomatoes&#10;6 basil leaves&#10;3 garlic cloves, chopped&#10;3 T olive oil"
+        android:textSize="22sp"
+        android:layout_marginBottom="25dp" />
+
+    <TextView
+        android:id="@+id/txtDirections"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Directions"
+        android:textSize="30sp" />
+
+    <TextView
+        android:id="@+id/txtMix"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Combine the ingredients and add salt to taste. Top French bread slices with mixture."
+        android:textSize="22sp" />
+
+</LinearLayout>
