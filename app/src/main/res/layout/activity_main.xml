@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#F5F7FA">
+    android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,63 +11,51 @@
         android:gravity="center_horizontal">
 
         <TextView
-            android:id="@+id/titleText"
-            android:layout_width="match_parent"
+            android:id="@+id/txtTitle"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Lucas Justiniano - Temperature Conversion"
-            android:textSize="24sp"
+            android:text="Concert Ticket Hub"
+            android:textSize="28sp"
             android:textStyle="bold"
-            android:textColor="#1F3A5F"
-            android:gravity="center"
             android:layout_marginBottom="20dp" />
 
         <ImageView
-            android:id="@+id/temperatureImage"
-            android:layout_width="180dp"
-            android:layout_height="180dp"
-            android:src="@drawable/temperature_image"
-            android:scaleType="fitCenter"
-            android:adjustViewBounds="true"
-            android:contentDescription="Temperature image"
+            android:id="@+id/imgConcert"
+            android:layout_width="220dp"
+            android:layout_height="160dp"
+            android:src="@drawable/concert_image"
+            android:scaleType="centerCrop"
             android:layout_marginBottom="20dp" />
+
+        <Spinner
+            android:id="@+id/spnEvents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" />
 
         <EditText
-            android:id="@+id/temperatureInput"
+            android:id="@+id/edtTickets"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter temperature value"
-            android:inputType="numberDecimal|numberSigned"
-            android:padding="14dp"
-            android:textSize="18sp"
-            android:layout_marginBottom="20dp" />
+            android:hint="Enter number of tickets"
+            android:inputType="number"
+            android:layout_marginBottom="16dp" />
 
         <Button
-            android:id="@+id/fahrenheitButton"
+            android:id="@+id/btnCalculate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Convert °F to °C"
-            android:textSize="18sp"
-            android:layout_marginBottom="12dp" />
-
-        <Button
-            android:id="@+id/celsiusButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Convert °C to °F"
-            android:textSize="18sp"
+            android:text="Calculate Total"
             android:layout_marginBottom="20dp" />
 
         <TextView
-            android:id="@+id/resultText"
-            android:layout_width="match_parent"
+            android:id="@+id/txtTotal"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Converted value will appear here."
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#000000"
-            android:gravity="center"
-            android:padding="16dp"
-            android:background="#E1ECF7" />
+            android:text="Total Cost:"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 </ScrollView>
+

@@ -1,89 +1,60 @@
-/*
-Name: Lucas Justiniano
-Date: May 23, 2026
-Assignment: 2.4 Performance Assessment - Temperature Conversion App
-Description: This app converts Fahrenheit to Celsius and Celsius to Fahrenheit.
-*/
-
 package com.example.gpfirstapplication
 
 import android.app.Activity
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Spinner
 import android.widget.TextView
-import android.widget.Toast
+
+/*
+Lucas Justiniano
+3.4 Performance Assessment
+Concert Ticket Mobile App
+*/
 
 class MainActivity : Activity() {
 
-    private lateinit var temperatureInput: EditText
-    private lateinit var resultText: TextView
-    private lateinit var fahrenheitButton: Button
-    private lateinit var celsiusButton: Button
+    private val events = arrayOf(
+        "Pop Music Festival - $49.99 per ticket",
+        "Jazz Music Festival - $45.99 per ticket",
+        "Country Music Festival - $42.99 per ticket"
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        temperatureInput = findViewById(R.id.temperatureInput)
-        resultText = findViewById(R.id.resultText)
-        fahrenheitButton = findViewById(R.id.fahrenheitButton)
-        celsiusButton = findViewById(R.id.celsiusButton)
+        val spnEvents = findViewById<Spinner>(R.id.spnEvents)
+        val edtTickets = findViewById<EditText>(R.id.edtTickets)
+        val btnCalculate = findViewById<Button>(R.id.btnCalculate)
+        val txtTotal = findViewById<TextView>(R.id.txtTotal)
 
-        fahrenheitButton.setOnClickListener {
-            convertFahrenheitToCelsius()
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, events)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spnEvents.adapter = adapter
+
+        btnCalculate.setOnClickListener {
+            val ticketText = edtTickets.text.toString()
+
+            if (ticketText.isEmpty()) {
+                txtTotal.text = "Please enter the number of tickets."
+                return@setOnClickListener
+            }
+
+            val ticketCount = ticketText.toInt()
+            val selectedEvent = spnEvents.selectedItem.toString()
+
+            val ticketPrice = when {
+                selectedEvent.contains("Pop") -> 49.99
+                selectedEvent.contains("Jazz") -> 45.99
+                selectedEvent.contains("Country") -> 42.99
+                else -> 0.0
+            }
+
+            val totalCost = ticketCount * ticketPrice
+            txtTotal.text = "Total Cost: $${String.format("%.2f", totalCost)}"
         }
-
-        celsiusButton.setOnClickListener {
-            convertCelsiusToFahrenheit()
-        }
-    }
-
-    private fun convertFahrenheitToCelsius() {
-        val input = temperatureInput.text.toString()
-
-        if (input.isEmpty()) {
-            Toast.makeText(this, "Please enter a temperature value.", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val fahrenheit = input.toDoubleOrNull()
-
-        if (fahrenheit == null) {
-            Toast.makeText(this, "Please enter a valid number.", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        if (fahrenheit < -100 || fahrenheit > 250) {
-            Toast.makeText(this, "Fahrenheit must be between -100 and 250.", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val celsius = (fahrenheit - 32) * 5 / 9
-        resultText.text = String.format("%.2f °F = %.2f °C", fahrenheit, celsius)
-    }
-
-    private fun convertCelsiusToFahrenheit() {
-        val input = temperatureInput.text.toString()
-
-        if (input.isEmpty()) {
-            Toast.makeText(this, "Please enter a temperature value.", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val celsius = input.toDoubleOrNull()
-
-        if (celsius == null) {
-            Toast.makeText(this, "Please enter a valid number.", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        if (celsius < -75 || celsius > 125) {
-            Toast.makeText(this, "Celsius must be between -75 and 125.", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val fahrenheit = (celsius * 9 / 5) + 32
-        resultText.text = String.format("%.2f °C = %.2f °F", celsius, fahrenheit)
     }
 }
